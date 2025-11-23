@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  bidsmart-frontend:
+    image: kchauhan023/bidsmart-frontend:latest
+    container_name: bidsmart-frontend
+    restart: unless-stopped
+    ports:
+      - "4002:3000"
+    environment:
+      - NODE_ENV=production
+      - APP_VERSION=${VERSION_TAG:-latest}
+      - DEPLOY_TIME=${DEPLOY_TIME:-unknown}
+    volumes:
+      - ./logs:/app/logs
+      - ./uploads:/app/uploads
+    networks:
+      - frontend-network
+
+networks:
+  frontend-network:
+    driver: bridge
+
